@@ -4,7 +4,7 @@ def get_db_connection():
 
     connection = mysql.connector.connect(
       
-      host = "localhost",
+      host = "gateway01.ap-southeast-1.prod.aws.tidbcloud.com",
       user = "BEWnQgt9fU7Zdut.root",
       password = "VTwt5Qd3MPelbbbb",
       database = "student_task_manager",
