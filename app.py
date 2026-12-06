@@ -31,18 +31,15 @@ def login():
 
         user = cursor.fetchone()
 
-        # Check credentials
-        if user:
-               session['username'] = username
-                return redirect('/')
-        else:
-            error_message = 'Invalid username or password'
-            return render_template('login.html', error_message=error_message)
+        # Check credentials 
+if user:
+    session['username'] = username
+    return redirect('/')
+else:
+    error_message = 'Invalid username or password'
+    return render_template('login.html', error_message=error_message)
 
-    return render_template(
-        'login.html',
-        error_message=None
-    )
+return render_template('login.html', error_message=None)
     
     # logout route
 @app.route('/logout/')
