@@ -55,7 +55,7 @@ def home():
     cursor.execute("SELECT COUNT(*) FROM attendance")
     total_attendance = cursor.fetchone()[0]
 
-    cursor.execute("SELECT COUNT(*) FROM student_tasks1")
+    cursor.execute("SELECT COUNT(*) FROM student_task1")
     total_assignments = cursor.fetchone()[0]
 
     cursor.close()
@@ -417,7 +417,7 @@ def assign_task():
 
         # SQL INSERT query
         query = """
-            INSERT INTO student_tasks1
+            INSERT INTO student_task1
             (
                 student_id,
                 task_id,
@@ -491,11 +491,11 @@ def student_tasks():
     query = """
         SELECT
 
-            student_tasks.student_task_id,
-            student_tasks.submission_status,
-            student_tasks.marks_obtained,
-            student_tasks.submission_date,
-            student_tasks.remarks,
+            student_task.student_task_id,
+            student_task.submission_status,
+            student_task.marks_obtained,
+            student_task.submission_date,
+            student_task.remarks,
 
             students.first_name,
             students.last_name,
@@ -503,15 +503,15 @@ def student_tasks():
             tasks.task_name,
             tasks.maximum_marks
 
-        FROM student_tasks1
+        FROM student_task1
 
         INNER JOIN students
-            ON student_tasks1.student_id = students.student_id
+            ON student_task1.student_id = students.student_id
 
         INNER JOIN tasks
-            ON student_tasks.task_id = tasks.task_id
+            ON student_task1.task_id = tasks.task_id
 
-        ORDER BY student_tasks.student_task_id DESC            
+        ORDER BY student_task1.student_task_id DESC            
 
 
 
@@ -612,15 +612,15 @@ def performance_report():
             students.last_name,
             students.course_name,
 
-            COUNT(student_tasks.student_task_id) AS total_tasks,
+            COUNT(student_task1.student_task_id) AS total_tasks,
 
-            SUM(student_tasks.marks_obtained) AS total_marks,
+            SUM(student_task1.marks_obtained) AS total_marks,
 
-            AVG(student_tasks.marks_obtained) AS average_marks,
+            AVG(student_task1.marks_obtained) AS average_marks,
 
             SUM(
                  CASE
-                      WHEN student_tasks.submission_status = 'submitted'
+                      WHEN student_task1.submission_status = 'submitted'
                       THEN 1
                       ELSE 0
                 END
@@ -628,7 +628,7 @@ def performance_report():
 
             FROM students
 
-            LEFT JOIN student_tasks
+            LEFT JOIN student_task1
                 ON students.student_id = student_tasks1.student_id
 
             GROUP BY
