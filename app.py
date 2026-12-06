@@ -31,7 +31,7 @@ def login():
 
         user = cursor.fetchone()
 
-        # Check credentials 
+# Check credentials 
 if user:
     session['username'] = username
     return redirect('/')
@@ -40,6 +40,7 @@ else:
     return render_template('login.html', error_message=error_message)
 
 return render_template('login.html', error_message=None)
+
     
     # logout route
 @app.route('/logout/')
