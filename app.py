@@ -467,7 +467,7 @@ def assign_task():
     # fetch tasks list
     cursor.execute("""
         SELECT * FROM  tasks
-        ORDER BY task_name ASC
+        ORDER BY tasks_name ASC
     """)
 
     task_list = cursor.fetchall()
