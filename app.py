@@ -55,7 +55,7 @@ def home():
     cursor.execute("SELECT COUNT(*) FROM attendance")
     total_attendance = cursor.fetchone()[0]
 
-    cursor.execute("SELECT COUNT(*) FROM student_tasks")
+    cursor.execute("SELECT COUNT(*) FROM student_tasks1")
     total_assignments = cursor.fetchone()[0]
 
     cursor.close()
@@ -417,7 +417,7 @@ def assign_task():
 
         # SQL INSERT query
         query = """
-            INSERT INTO student_tasks
+            INSERT INTO student_tasks1
             (
                 student_id,
                 task_id,
@@ -503,10 +503,10 @@ def student_tasks():
             tasks.task_name,
             tasks.maximum_marks
 
-        FROM student_tasks
+        FROM student_tasks1
 
         INNER JOIN students
-            ON student_tasks.student_id = students.student_id
+            ON student_tasks1.student_id = students.student_id
 
         INNER JOIN tasks
             ON student_tasks.task_id = tasks.task_id
@@ -629,7 +629,7 @@ def performance_report():
             FROM students
 
             LEFT JOIN student_tasks
-                ON students.student_id = student_tasks.student_id
+                ON students.student_id = student_tasks1.student_id
 
             GROUP BY
                 students.student_id,
