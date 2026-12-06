@@ -15,7 +15,8 @@ def require_login():
     if 'username' not in session:
         return redirect('/login')
 
-# login page
+
+#login page
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     if request.method == 'POST':
@@ -23,7 +24,6 @@ def login():
         password = request.form['password']
 
         connection = get_db_connection()
-
         cursor = connection.cursor(dictionary=True)
 
         query = "SELECT * FROM users WHERE username = %s AND password = %s"
@@ -31,15 +31,16 @@ def login():
 
         user = cursor.fetchone()
 
-# Check credentials 
-if user:
-    session['username'] = username
-    return redirect('/')
-else:
-    error_message = 'Invalid username or password'
-    return render_template('login.html', error_message=error_message)
+        # Check credentials
+        if user:
+            session['username'] = username
+            return redirect('/')
+        else:
+            error_message = 'Invalid username or password'
+            return render_template('login.html', error=error_message)
 
-return render_template('login.html', error_message=None)
+    return render_template('login.html', error=None)
+
 
     
     # logout route
