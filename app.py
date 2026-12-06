@@ -194,26 +194,22 @@ def delete_student(student_id):
     return redirect('/students')
 
 # Attendance Page
-@app.route('/attendance', methods= ['GET','POST'])
+
+# Attendance Page
+@app.route('/attendance', methods=['GET', 'POST'])
 def attendance():
 
-    # Create database connection
     connection = get_db_connection()
-
-    #Create cursor object
     cursor = connection.cursor(dictionary=True)
 
-    # Save attendance details from the attendance form
     if request.method == 'POST':
 
-        #Get from data
         student_id = request.form['student_id']
         attendance_date = request.form['attendance_date']
         attendance_status = request.form['attendance_status']
-        remarks = request.form.get('remarks','')
+        remarks = request.form.get('remarks', '')
 
-        # SQL insert query
-        query ="""
+        query = """
             INSERT INTO attendance
             (
                 student_id,
@@ -221,11 +217,9 @@ def attendance():
                 attendance_status,
                 remarks
             )
-            VALUES
-            (%s, %s, %s, %s)
+            VALUES (%s, %s, %s, %s)
         """
 
-        # Execute query
         cursor.execute(
             query,
             (
@@ -236,13 +230,13 @@ def attendance():
             )
         )
 
-        # save changes
         connection.commit()
 
-        # redirect to attendance page
+        cursor.close()
+        connection.close()
+
         return redirect('/attendance')
 
-    # Fetch all students
     query = """
         SELECT *
         FROM students
@@ -250,20 +244,16 @@ def attendance():
     """
 
     cursor.execute(query)
-
-    # Fetch students
     student_list = cursor.fetchall()
 
-    # Close connection
     cursor.close()
     connection.close()
 
-
-    # Load Page
     return render_template(
         'attendance.html',
         students=student_list
     )
+
 
 # Attendance report page
 @app.route('/attendance_report')
