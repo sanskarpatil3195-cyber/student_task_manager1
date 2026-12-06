@@ -16,10 +16,39 @@
 </head> 
 <body>
 
-    <!-- Navbar -->
-     <nav>
-        <h1>Student Task Manager</h1>
-     </nav>
+   <!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+
+        <a class="navbar-brand" href="/">Student Task Manager</a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+            <ul class="navbar-nav me-auto">
+
+                <li class="nav-item"><a class="nav-link" href="/">Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" href="/students">Students</a></li>
+                <li class="nav-item"><a class="nav-link" href="/add_student/">Add Student</a></li>
+                <li class="nav-item"><a class="nav-link" href="/attendance">Attendance</a></li>
+                <li class="nav-item"><a class="nav-link" href="/attendance_report">Attendance Report</a></li>
+                <li class="nav-item"><a class="nav-link" href="/add_task/">Add Task</a></li>
+                <li class="nav-item"><a class="nav-link" href="/tasks/">All Tasks</a></li>
+                <li class="nav-item"><a class="nav-link" href="/assign_task">Assign Task</a></li>
+                <li class="nav-item"><a class="nav-link" href="/student_tasks">Student Tasks</a></li>
+                <li class="nav-item"><a class="nav-link" href="/performance_report">Performance</a></li>
+                <li class="nav-item"><a class="nav-link" href="/attendance_summary/">Attendance Summary</a></li>
+
+            </ul>
+
+            <a class="nav-link text-white" href="/login">Login</a>
+        </div>
+    </div>
+</nav> 
 
      <!-- Main Content -->
       <div class="container mt-4">
