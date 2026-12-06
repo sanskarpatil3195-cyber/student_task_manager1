@@ -498,16 +498,16 @@ def student_tasks():
     query = """
         SELECT
 
-            student_task.student_task_id,
-            student_task.submission_status,
-            student_task.marks_obtained,
-            student_task.submission_date,
-            student_task.remarks,
+            student_task1.student_task_id,
+            student_task1.submission_status,
+            student_task1.marks_obtained,
+            student_task1.submission_date,
+            student_task1.remarks,
 
             students.first_name,
             students.last_name,
 
-            tasks.task_name,
+            tasks.tasks_name,
             tasks.maximum_marks
 
         FROM student_task1
