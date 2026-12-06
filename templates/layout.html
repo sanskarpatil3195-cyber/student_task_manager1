@@ -41,11 +41,13 @@
                 <li class="nav-item"><a class="nav-link" href="/assign_task">Assign Task</a></li>
                 <li class="nav-item"><a class="nav-link" href="/student_tasks">Student Tasks</a></li>
                 <li class="nav-item"><a class="nav-link" href="/performance_report">Performance</a></li>
-                <li class="nav-item"><a class="nav-link" href="/attendance_summary/">Attendance Summary</a></li>
+                <li class="nav-item"><a class="nav-link" href="/attendance_summary/">Attendance</a></li>
 
-            </ul>
-
-            <a class="nav-link text-white" href="/login">Login</a>
+                {% if session.get('username') %}
+    <a class="btn btn-danger ms-3" href="/logout/">Logout</a>
+{% else %}
+    <a class="btn btn-success ms-3" href="/login">Login</a>
+{% endif %}
         </div>
     </div>
 </nav> 
