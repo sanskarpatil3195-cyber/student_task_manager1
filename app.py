@@ -33,8 +33,8 @@ def login():
 
         # Check credentials
         if user:
-    session['username'] = username
-    return redirect('/')
+               session['username'] = username
+                return redirect('/')
         else:
             error_message = 'Invalid username or password'
             return render_template('login.html', error_message=error_message)
@@ -638,7 +638,7 @@ def performance_report():
             FROM students
 
             LEFT JOIN student_task1
-                ON students.student_id = student_tasks1.student_id
+                ON students.student_id = student_task1.student_id
 
             GROUP BY
                 students.student_id,
